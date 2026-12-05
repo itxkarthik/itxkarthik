@@ -8,7 +8,9 @@
 
 The window shows the weather in Kozhikode right now. The monitor scrolls my latest commits; the shelf holds a book for each language I write.
 
-[Portfolio](https://portfolio.daskartkik2004.workers.dev/) · [jobhunt](https://github.com/itxkarthik/jobhunt)
+<p align="center">
+  <a href="https://portfolio.daskartkik2004.workers.dev/"><img src="assets/portfolio.svg" width="49%" alt="Portfolio: portfolio.daskartkik2004.workers.dev"/></a>
+</p>
 
 <p align="center">
   <img src="assets/about.svg" width="100%" alt="About Karthik Das P"/>

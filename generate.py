@@ -418,6 +418,8 @@ def main():
              "activity.svg": activity(u, cur, best)}
     by = {r["name"]: r for r in u["repos"]["nodes"]}
     files.update({f"project-{n}.svg": project(by[n]) for n in PROJECTS if n in by})
+    files["portfolio.svg"] = project({"name": "portfolio", "stargazerCount": 0, "primaryLanguage": {"name": "Website", "color": GREEN},
+                                      "description": "My personal site: projects, experience and how to reach me. portfolio.daskartkik2004.workers.dev"})
     os.makedirs(OUT, exist_ok=True)
     for name, content in files.items():
         ET.fromstring(content)  # self-check: a malformed file would show as a broken image on GitHub
