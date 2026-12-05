@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the profile SVGs in assets/ from live GitHub data. Stdlib only.
 Run: GH_TOKEN=... python3 generate.py"""
-import base64, datetime as dt, hashlib, json, math, os, urllib.request
+import base64, datetime as dt, json, math, os, urllib.request
 import xml.etree.ElementTree as ET
 from html import escape
 
@@ -365,13 +365,8 @@ def project(r):
     cw, ch = 430, 168
     lang = r["primaryLanguage"] or {"name": "-", "color": DIM}
     col = lang["color"] or DIM
-    bits = hashlib.md5(r["name"].encode()).digest()
-    o = [card(cw, ch), '<rect x="12" y="24" width="68" height="68" rx="4" fill="#1a2233"/>']
-    for rr in range(5):  # mirrored 5x5 identicon in the language colour
-        for cc in range(3):
-            if bits[rr * 3 + cc] & 1:
-                for c2 in {cc, 4 - cc}:
-                    o.append(f'<rect x="{16+c2*12}" y="{28+rr*12}" width="12" height="12" fill="{col}"/>')
+    o = [card(cw, ch), '<rect x="12" y="24" width="68" height="68" rx="4" fill="#1a2233"/>',
+         pix(r["name"][0], 26, 30, 8, col)]  # first letter as a 5x7 pixel block, centred in the tile
     o.append(f'<text x="96" y="34" font-family="{MONO}" font-size="13" font-weight="700" fill="{TXT}">{escape(r["name"])}</text>')
     lines = wrap(r["description"] or "", 50)
     if len(lines) > 4:
