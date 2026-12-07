@@ -358,7 +358,7 @@ def icon(name):
 def stack(langs):
     """Wow-profile style tools grid: tile, name, share of public code, animated bar."""
     items = [(n, c, f"{p:.0f}% of public code", p) for n, c, p in langs[:8]] + [(n, c, "infra · daily driver", None) for n, c in TOOLS]
-    W, cw, rh, top = 880, 210, 78, 66
+    W, cw, rh, top = 880, 210, 56, 62
     H = top + -(-len(items) // 4) * rh + 10
     o = [card(W, H, "#0a0e1a")]
     o += [f'<path d="M1 {y}H{W-1}" stroke="#ffffff" stroke-opacity=".03"/>' for y in range(20, H, 20)]
@@ -370,15 +370,15 @@ def stack(langs):
         lum = sum(int(col[k:k+2], 16) * f for k, f in ((1, .299), (3, .587), (5, .114))) if len(col) == 7 else 0
         logo = icon(n)
         if logo:
-            o.append(f'<image x="{x}" y="{y-2}" width="26" height="26" href="{logo}"/>')
+            o.append(f'<image x="{x}" y="{y}" width="30" height="30" href="{logo}"/>')
         else:  # no logo known: lettered tile in the language colour
             ab = {"Kubernetes": "K8", "HTML": "H5", "PostgreSQL": "PG", "TypeScript": "TS", "JavaScript": "JS", "Shell": "SH"}.get(n, n[:2].upper())
-            o.append(f'<rect x="{x}" y="{y}" width="22" height="22" rx="3" fill="{col}"/><text x="{x+11}" y="{y+15}" text-anchor="middle" font-family="{SANS}" font-size="9" font-weight="700" fill="{"#111" if lum > 150 else "#fff"}">{ab}</text>')
-        o.append(f'<text x="{x}" y="{y+42}" font-family="{SANS}" font-size="13" fill="{TXT}">{escape(n)}</text><text x="{x}" y="{y+56}" font-family="{MONO}" font-size="9" fill="{DIM}">{sub}</text>')
-        o.append(f'<rect x="{x}" y="{y+64}" width="170" height="2" fill="{LINE}"/>')
+            o.append(f'<rect x="{x+2}" y="{y+2}" width="26" height="26" rx="4" fill="{col}"/><text x="{x+15}" y="{y+19}" text-anchor="middle" font-family="{SANS}" font-size="9" font-weight="700" fill="{"#111" if lum > 150 else "#fff"}">{ab}</text>')
+        o.append(f'<text x="{x+40}" y="{y+13}" font-family="{SANS}" font-size="13" fill="{TXT}">{escape(n)}</text><text x="{x+40}" y="{y+27}" font-family="{MONO}" font-size="9" fill="{DIM}">{sub}</text>')
+        o.append(f'<rect x="{x}" y="{y+38}" width="170" height="2" fill="{LINE}"/>')
         if p is not None:
             bw = f"{max(170*p/100, 3):.1f}"
-            o.append(f'<rect x="{x}" y="{y+64}" width="{bw}" height="2" fill="{col}"><animate attributeName="width" from="0" to="{bw}" dur="1.4s" begin="{i*0.12:.2f}s" fill="freeze"/></rect>')
+            o.append(f'<rect x="{x}" y="{y+38}" width="{bw}" height="2" fill="{col}"><animate attributeName="width" from="0" to="{bw}" dur="1.4s" begin="{i*0.12:.2f}s" fill="freeze"/></rect>')
     return svg(W, H, "".join(o), "Languages and tools")
 
 
