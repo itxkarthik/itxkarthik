@@ -337,6 +337,24 @@ def header(t):
     return svg(880, 44, pix(t, 4, 12, 3, GREEN) + f'<path d="M{w+20} 22H876" stroke="{LINE}" stroke-width="2" stroke-dasharray="4 6"/>', t)
 
 
+# GitHub language / tool name -> skillicons.dev id
+ICON_IDS = {"Python": "py", "Go": "go", "TypeScript": "ts", "JavaScript": "js", "CSS": "css", "R": "r", "HTML": "html",
+            "PLpgSQL": "postgres", "PostgreSQL": "postgres", "Kubernetes": "kubernetes", "Docker": "docker", "Dockerfile": "docker",
+            "Kafka": "kafka", "Nix": "nix", "Linux": "linux", "Rust": "rust", "Shell": "bash", "Svelte": "svelte", "TeX": "latex",
+            "QML": "qt", "Java": "java", "C": "c", "C++": "cpp", "HCL": "terraform"}
+
+
+def icon(name):
+    """Real logo as a data URI, or None so the caller falls back to a lettered tile."""
+    if name not in ICON_IDS:
+        return None
+    try:
+        body, _ = http(f"https://skillicons.dev/icons?i={ICON_IDS[name]}&theme=dark")
+    except Exception:  # logos are decoration; never fail the build over them
+        return None
+    return f"data:image/svg+xml;base64,{base64.b64encode(body).decode()}" if len(body) > 256 else None
+
+
 def stack(langs):
     """Wow-profile style tools grid: tile, name, share of public code, animated bar."""
     items = [(n, c, f"{p:.0f}% of public code", p) for n, c, p in langs[:8]] + [(n, c, "infra · daily driver", None) for n, c in TOOLS]
@@ -350,8 +368,12 @@ def stack(langs):
         x, y = 24 + i % 4 * cw, top + i // 4 * rh
         col = col or DIM
         lum = sum(int(col[k:k+2], 16) * f for k, f in ((1, .299), (3, .587), (5, .114))) if len(col) == 7 else 0
-        ab = {"Kubernetes": "K8", "HTML": "H5", "PostgreSQL": "PG", "TypeScript": "TS", "JavaScript": "JS", "Shell": "SH"}.get(n, n[:2].upper())
-        o.append(f'<rect x="{x}" y="{y}" width="22" height="22" rx="3" fill="{col}"/><text x="{x+11}" y="{y+15}" text-anchor="middle" font-family="{SANS}" font-size="9" font-weight="700" fill="{"#111" if lum > 150 else "#fff"}">{ab}</text>')
+        logo = icon(n)
+        if logo:
+            o.append(f'<image x="{x}" y="{y-2}" width="26" height="26" href="{logo}"/>')
+        else:  # no logo known: lettered tile in the language colour
+            ab = {"Kubernetes": "K8", "HTML": "H5", "PostgreSQL": "PG", "TypeScript": "TS", "JavaScript": "JS", "Shell": "SH"}.get(n, n[:2].upper())
+            o.append(f'<rect x="{x}" y="{y}" width="22" height="22" rx="3" fill="{col}"/><text x="{x+11}" y="{y+15}" text-anchor="middle" font-family="{SANS}" font-size="9" font-weight="700" fill="{"#111" if lum > 150 else "#fff"}">{ab}</text>')
         o.append(f'<text x="{x}" y="{y+42}" font-family="{SANS}" font-size="13" fill="{TXT}">{escape(n)}</text><text x="{x}" y="{y+56}" font-family="{MONO}" font-size="9" fill="{DIM}">{sub}</text>')
         o.append(f'<rect x="{x}" y="{y+64}" width="170" height="2" fill="{LINE}"/>')
         if p is not None:
