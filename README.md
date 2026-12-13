@@ -25,10 +25,10 @@ The window shows the weather in Kozhikode right now. The monitor scrolls my late
   <img src="assets/projects-header.svg" width="100%" alt="Projects"/>
   <a href="https://github.com/itxkarthik/jobhunt"><img src="assets/project-jobhunt.svg" width="49%" alt="jobhunt"/></a>
   <a href="https://github.com/itxkarthik/swarmrail"><img src="assets/project-swarmrail.svg" width="49%" alt="swarmrail"/></a>
-  <a href="https://github.com/itxkarthik/streamstar"><img src="assets/project-streamstar.svg" width="49%" alt="streamstar"/></a>
+  <a href="https://github.com/itxkarthik/arbiterdb"><img src="assets/project-arbiterdb.svg" width="49%" alt="arbiterdb"/></a>
   <a href="https://github.com/itxkarthik/gaming-intelligence"><img src="assets/project-gaming-intelligence.svg" width="49%" alt="gaming-intelligence"/></a>
   <a href="https://github.com/itxkarthik/cognolith"><img src="assets/project-cognolith.svg" width="49%" alt="cognolith"/></a>
-  <a href="https://github.com/itxkarthik/tiny-compiler"><img src="assets/project-tiny-compiler.svg" width="49%" alt="tiny-compiler"/></a>
+  <a href="https://github.com/itxkarthik/k3sNix"><img src="assets/project-k3sNix.svg" width="49%" alt="k3sNix"/></a>
 </p>
 
 <p align="center">

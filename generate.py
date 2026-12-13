@@ -8,7 +8,10 @@ from html import escape
 LOGIN = "itxkarthik"
 NAME = "Karthik Das P"
 LAT, LON = 11.2588, 75.7804  # Kozhikode, for the window weather
-PROJECTS = ["jobhunt", "swarmrail", "streamstar", "gaming-intelligence", "cognolith", "tiny-compiler"]
+PROJECTS = ["jobhunt", "swarmrail", "arbiterdb", "gaming-intelligence", "cognolith", "k3sNix"]
+# Card text for repos whose GitHub description is empty.
+DESCRIPTIONS = {"k3sNix": "Nix-aware K3s scheduling: places pods on nodes that already hold their Nix closure "
+                          "and serves missing store paths from an in-cluster binary cache."}
 # Infra tools GitHub can't measure as languages; shown in the tools grid without a percentage.
 TOOLS = [("Kubernetes", "#326ce5"), ("Docker", "#2496ed"), ("Kafka", "#e6edf3"), ("Nix", "#7e7eff"),
          ("PostgreSQL", "#4169e1"), ("Linux", "#f2c14e")]
@@ -390,7 +393,8 @@ def project(r):
     o = [card(cw, ch), '<rect x="12" y="24" width="68" height="68" rx="4" fill="#1a2233"/>',
          pix(r["name"][0], 26, 30, 8, col)]  # first letter as a 5x7 pixel block, centred in the tile
     o.append(f'<text x="96" y="34" font-family="{MONO}" font-size="13" font-weight="700" fill="{TXT}">{escape(r["name"])}</text>')
-    lines = wrap(r["description"] or "", 50)
+    desc = r["description"] or DESCRIPTIONS.get(r["name"], "")
+    lines = wrap(desc, 50)
     if len(lines) > 4:
         lines = lines[:3] + [lines[3][:47] + "..."]
     for k, ln in enumerate(lines):
@@ -398,7 +402,7 @@ def project(r):
     if r["stargazerCount"]:
         o.append(pix(f"* {short(r['stargazerCount'])}", 96, 136, 2, GREEN))
     o.append(f'<rect x="{cw-110}" y="137" width="10" height="10" rx="2" fill="{col}"/><text x="{cw-94}" y="146" font-family="{MONO}" font-size="10" fill="{DIM}">{escape(lang["name"])}</text>')
-    return svg(cw, ch, "".join(o), f'{r["name"]}: {r["description"] or ""}')
+    return svg(cw, ch, "".join(o), f'{r["name"]}: {desc}')
 
 
 def activity(u, cur, best):
